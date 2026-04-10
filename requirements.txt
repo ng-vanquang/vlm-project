@@ -1,0 +1,23 @@
+# requirements.txt – Python dependencies for the Multi-Agent Document QA system.
+#
+# Install with:
+#     pip install -r requirements.txt
+
+# LangChain / LangGraph
+langgraph>=0.2.0
+langchain-core>=0.2.0
+
+# NVIDIA NIM / OpenAI-compatible client
+openai>=1.30.0
+
+# Structured output / data validation
+pydantic>=2.6.0
+
+# Image processing
+Pillow>=10.0.0
+opencv-python-headless>=4.9.0
+numpy>=1.26.0
+
+# Vector store
+faiss-cpu>=1.8.0
+sentence-transformers>=3.0.0

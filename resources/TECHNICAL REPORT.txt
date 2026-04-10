@@ -1,0 +1,49 @@
+TECHNICAL REPORT: MULTI-AGENT ARCHITECTURE FOR DOCUMENT QA
+1. System Objectives 
+
+The goal is to develop an automated pipeline for extracting information and answering questions based on customer documents in image or scan formats. The system must handle unstructured or complex layouts while ensuring high accuracy and self-validation capabilities.
+
+2. System Architecture 
+
+The system is designed using a Stateful Multi-Agent Graph model. It utilizes a centralized orchestration mechanism to manage data flow between specialized agents.
+
+3. Execution Layers 
+
+A. Vision Extraction Layer 
+
+This layer employs Vision Language Models (VLM) to understand spatial context within the documents.
+
+
+Structured Output: Outputs are enforced into a JSON Schema (Pydantic) to ensure they are programmatically processable by subsequent agents.
+
+B. Orchestration Layer 
+
+This layer uses a graph-based model to manage the state of the processing workflow.
+
+
+Router Agent: Classifies document types and determines the appropriate extraction schema.
+
+
+Extractor Agent: Performs raw data extraction using the VLM.
+
+
+Auditor Agent (Validator): This is the most critical agent; it performs cross-checks between the extracted data and the original image to detect hallucinations.
+
+4. Proposed Technology 
+
+
+Framework: LangGraph.
+
+5. Data Processing Workflow 
+
+
+Ingestion: Receives the Image/Scan and performs pre-processing, such as de-skewing and denoising.
+
+
+Visual Extraction: The Extractor Agent uses structured prompts to retrieve key-value data.
+
+
+Verification Loop: If the Auditor detects a conflict, it triggers a re-extraction request focusing on specific suspected coordinates (Bounding Boxes).
+
+
+Final QA: When a user asks a question, the QA Agent queries the extracted JSON (and Vector DB) to provide an answer accompanied by citations of the relevant positions on the image.
