@@ -4,12 +4,14 @@ All tuneable knobs live here so nothing is hardcoded inside agent logic.
 """
 
 import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
 
 # ── NVIDIA NIM / LangChain OpenAI-compatible endpoint ────────────────────────
-NVIDIA_API_KEY: str = os.getenv(
-    "NVIDIA_API_KEY",
-    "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",
-)
+NVIDIA_API_KEY: str = os.getenv("NVIDIA_API_KEY")
+
 NVIDIA_BASE_URL: str = "https://integrate.api.nvidia.com/v1"
 
 # Vision Language Model used by the Extractor and Auditor agents
